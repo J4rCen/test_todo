@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Список задач</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">Список задач</h1>
+        <p class="app__subtitle">Задачи сохраняются в браузере и остаются после обновления страницы.</p>
+      </header>
+
+      <form class="composer" id="task-form" autocomplete="off">
+        <label class="composer__label" for="task-input">Новая задача</label>
+        <div class="composer__row">
+          <input
+            class="composer__input"
+            id="task-input"
+            name="title"
+            type="text"
+            maxlength="200"
+            placeholder="Что нужно сделать?"
+            aria-describedby="task-hint"
+          />
+          <button class="btn btn--primary" id="add-button" type="submit" disabled>
+            Добавить
+          </button>
+        </div>
+        <p class="composer__hint" id="task-hint">Пустые строки не добавляются.</p>
+      </form>
+
+      <section class="toolbar" aria-label="Управление списком">
+        <p class="stats" id="task-stats" aria-live="polite">
+          Осталось выполнить: 0 · Всего задач: 0
+        </p>
+
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">
+            Все
+          </button>
+          <button class="filter" type="button" data-filter="active" aria-pressed="false">
+            Активные
+          </button>
+          <button class="filter" type="button" data-filter="completed" aria-pressed="false">
+            Выполненные
+          </button>
+        </div>
+
+        <button class="btn btn--ghost" id="clear-completed" type="button" disabled>
+          Очистить выполненные
+        </button>
+      </section>
+
+      <ul class="task-list" id="task-list" aria-label="Задачи"></ul>
+
+      <p class="empty-state" id="empty-state">Пока нет задач. Добавьте первую выше.</p>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
